@@ -1,0 +1,186 @@
+/**
+ * All portfolio projects live here. To add a project, add an object to
+ * `projects` (featured case studies) or `archive` (smaller, earlier work).
+ * Images go in /public/images/projects/<slug>/.
+ */
+
+export type Shot = { src: string; alt: string };
+
+export type Project = {
+  slug: string;
+  name: string;
+  /** One-line pitch shown on the card. */
+  tagline: string;
+  /** Category label, e.g. "EdTech platform". */
+  kind: string;
+  year: string;
+  status: "Live" | "In development";
+  live: string;
+  repo?: string;
+  /** Accent colour used for this project's card and case-study page. */
+  accent: string;
+  cover: Shot;
+  gallery: Shot[];
+  summary: string;
+  problem: string;
+  highlights: { title: string; text: string }[];
+  stack: { group: string; items: string[] }[];
+  /** Short facts shown in the card's stat row. */
+  facts: { value: string; label: string }[];
+};
+
+export const projects: Project[] = [
+  {
+    slug: "eelem",
+    name: "Eelem",
+    tagline: "A full online-learning platform: courses, interactive books, articles and paid enrolment.",
+    kind: "EdTech platform",
+    year: "2026",
+    status: "Live",
+    live: "https://eelem-client.vercel.app",
+    accent: "#f0468c",
+    cover: { src: "/images/projects/eelem/cover.webp", alt: "Eelem home page with a course player preview" },
+    gallery: [
+      { src: "/images/projects/eelem/courses.webp", alt: "Eelem course catalogue with search, categories and filters" },
+      { src: "/images/projects/eelem/catalog.webp", alt: "Featured courses carousel on Eelem" },
+    ],
+    summary:
+      "Eelem is a production learning platform where students discover courses, enrol for free or pay through Stripe, and follow their progress lesson by lesson — alongside interactive books and articles. It is a real two-part system: a Next.js 16 client on Vercel talking to its own Node.js/Express REST API, with roles for students, instructors and admins.",
+    problem:
+      "Most local course sites are a landing page with a payment link. Eelem treats learning as a product: a searchable catalogue, a real player with progress, reviews, a cart and checkout, an instructor path and an admin side — all fast, multilingual and pleasant in both light and dark mode.",
+    highlights: [
+      { title: "Searchable catalogue", text: "Category chips, level, rating and language filters, sorting, and grid/list views across courses, books and articles." },
+      { title: "Cart & Stripe checkout", text: "Free courses enrol in one click; paid ones go through a cart and Stripe checkout, with plans (Basic, Pro, Enterprise) ready to grow into." },
+      { title: "Learning experience", text: "Lesson player with progress tracking, “My courses”, video lessons and course reviews and ratings." },
+      { title: "Accounts & roles", text: "Session-based auth with NextAuth and JWT, a “Become instructor” flow, and an admin area served by dedicated API routes." },
+      { title: "Multilingual & themed", text: "i18next translations and a system-aware dark mode, so the whole platform adapts to the learner." },
+      { title: "Separated backend", text: "An Express REST API (auth, courses, books, admin) deployed on Render, consumed with SWR caching and Redux Toolkit state." },
+    ],
+    stack: [
+      { group: "Frontend", items: ["Next.js 16", "React", "Redux Toolkit", "SWR", "i18next"] },
+      { group: "Backend", items: ["Node.js", "Express", "REST API", "JWT"] },
+      { group: "Auth & payments", items: ["NextAuth", "Stripe"] },
+      { group: "Hosting", items: ["Vercel", "Render"] },
+    ],
+    facts: [
+      { value: "2", label: "apps: client + API" },
+      { value: "3", label: "user roles" },
+      { value: "Stripe", label: "payments" },
+    ],
+  },
+  {
+    slug: "biznes-pro",
+    name: "Biznes Pro",
+    tagline: "Turns a business idea into a financial model, tax plan, market analysis and ready legal documents — in about two minutes.",
+    kind: "Business-planning SaaS",
+    year: "2026",
+    status: "Live",
+    live: "https://business-pro-nu.vercel.app",
+    accent: "#d4f53c",
+    cover: { src: "/images/projects/business-pro/cover.webp", alt: "Biznes Pro landing page with a project dashboard preview" },
+    gallery: [
+      { src: "/images/projects/business-pro/simulator.webp", alt: "Financial simulator, tax regime comparison, market analysis and launch roadmap" },
+      { src: "/images/projects/business-pro/documents.webp", alt: "Document generator producing an LLC registration guide" },
+    ],
+    summary:
+      "Biznes Pro is a strategic business-consulting platform built for the Uzbek market — sole proprietors (YaTT) and LLCs (MChJ). You enter four fields — the idea, industry, city and starting capital — and get a complete plan: profit, break-even point, a 12-month cash-flow forecast, the cheaper tax regime, a demand score with SWOT, a four-stage launch roadmap and generated documents.",
+    problem:
+      "Opening a business in Uzbekistan usually means paying a consultant for a spreadsheet and a lawyer for templates. Biznes Pro gives founders the same answers instantly, and keeps the numbers honest: AI only proposes the first assumptions, while every profit, tax and break-even figure comes from exact formulas the founder can tweak.",
+    highlights: [
+      { title: "Live financial simulator", text: "Move monthly sales or average check and profit, break-even and cash flow recalculate instantly." },
+      { title: "Tax regime advisor", text: "Compares turnover tax against VAT + profit tax for the specific business and recommends the cheaper one, checking the turnover limit in so'm." },
+      { title: "Market analysis", text: "A demand score out of 100, competitors and a SWOT breakdown by city and industry." },
+      { title: "Launch roadmap", text: "Four stages from idea to first ten customers, each with concrete tasks you can tick off." },
+      { title: "Document generator", text: "LLC/sole-proprietor registration guide, employment contract, commercial offer and investor business plan — written from the project's own numbers, editable and printable to PDF." },
+      { title: "Uzbek-first product", text: "Fully localised for Uzbek founders, with validated forms and a personal cabinet that keeps every project." },
+    ],
+    stack: [
+      { group: "Frontend", items: ["Next.js 16", "React", "TypeScript", "Tailwind CSS", "Radix UI"] },
+      { group: "Logic", items: ["Zod validation", "Financial formulas engine", "AI-assisted estimates"] },
+      { group: "Platform", items: ["JWT auth", "Print-to-PDF documents", "Vercel"] },
+    ],
+    facts: [
+      { value: "1–2 min", label: "to a full plan" },
+      { value: "4", label: "document types" },
+      { value: "2", label: "tax regimes compared" },
+    ],
+  },
+  {
+    slug: "yulduz-ats",
+    name: "Yulduz ATS",
+    tagline: "An HR & recruiting CRM where candidates apply through a Telegram bot and teams hire from one kanban pipeline.",
+    kind: "HR / Recruiting CRM",
+    year: "2026",
+    status: "Live",
+    live: "https://crm-hr-five.vercel.app",
+    accent: "#7b6dff",
+    cover: { src: "/images/projects/yulduz-ats/cover.webp", alt: "Yulduz ATS landing page with a kanban pipeline and Telegram bot chat" },
+    gallery: [
+      { src: "/images/projects/yulduz-ats/dashboard.webp", alt: "Recruiter dashboard with interviews, overdue tasks and hiring analytics" },
+      { src: "/images/projects/yulduz-ats/features.webp", alt: "Yulduz ATS feature overview" },
+    ],
+    summary:
+      "Yulduz ATS is an applicant-tracking system for companies that hire through Telegram. A vacancy link is shared in a channel; candidates talk to the @crm_hr_uz_bot bot, send their name, phone, salary expectations and CV, and land straight in the right pipeline. Recruiters, hiring managers and HR directors take it from there — with a demo workspace anyone can try without signing up.",
+    problem:
+      "In Uzbekistan, most recruiting lives in Telegram chats and Excel files: CVs get lost, nobody knows which spreadsheet is current, and interviews are forgotten. Yulduz ATS replaces that chaos with one system — from the first message to the job offer.",
+    highlights: [
+      { title: "Telegram bot intake", text: "A conversational bot collects every application and CV and drops it into the vacancy's pipeline in real time." },
+      { title: "Kanban pipeline", text: "Each vacancy has its own stages; drag candidates between them, record rejection reasons, and stalled candidates are highlighted." },
+      { title: "PDF CV viewer & scorecards", text: "Read the CV next to the profile and score it in place. Colleagues' scores stay hidden until you submit yours — for unbiased hiring." },
+      { title: "Interview reminders", text: "Schedule in one click; participants get a Telegram reminder an hour before and the system warns about time clashes." },
+      { title: "Role-based access", text: "HR Director, Recruiter and Hiring Manager each see only what they need; department heads score only their own candidates." },
+      { title: "Live analytics", text: "Funnel conversion, time-to-hire, source performance and rejection reasons on one dashboard, with Excel export." },
+    ],
+    stack: [
+      { group: "Frontend", items: ["Next.js 16", "React", "TypeScript", "Tailwind CSS", "Base UI", "Sonner"] },
+      { group: "Integrations", items: ["Telegram Bot API", "PDF viewer", "Excel export"] },
+      { group: "Platform", items: ["Role-based access control", "Multi-tenant workspaces", "Vercel"] },
+    ],
+    facts: [
+      { value: "3", label: "hiring roles" },
+      { value: "1 h", label: "reminder before interviews" },
+      { value: "0", label: "sign-ups needed for demo" },
+    ],
+  },
+];
+
+export type ArchiveItem = {
+  name: string;
+  text: string;
+  image: string;
+  stack: string[];
+  live?: string;
+};
+
+export const archive: ArchiveItem[] = [
+  {
+    name: "GitHub User Search",
+    text: "Search any GitHub profile and see followers, repos, location and links.",
+    image: "/images/archive/github-search.webp",
+    stack: ["JavaScript", "GitHub API"],
+    live: "https://m-orziboyev.github.io/Search-github-users/",
+  },
+  {
+    name: "Wikipedia Search",
+    text: "Live search over Wikipedia's public API with article snippets and links.",
+    image: "/images/archive/wikipedia-api.webp",
+    stack: ["JavaScript", "Wikipedia API"],
+    live: "https://m-orziboyev.github.io/wikipedia-api/",
+  },
+  {
+    name: "La Caravana",
+    text: "Restaurant landing page built with React.",
+    image: "/images/archive/la-caravana.webp",
+    stack: ["React", "CSS"],
+  },
+  {
+    name: "Analog Clock",
+    text: "A real-time analog clock drawn with CSS transforms.",
+    image: "/images/archive/analog-clock.webp",
+    stack: ["JavaScript", "CSS"],
+  },
+];
+
+export function getProject(slug: string) {
+  return projects.find((p) => p.slug === slug);
+}
