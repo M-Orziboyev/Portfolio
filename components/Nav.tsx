@@ -81,6 +81,16 @@ export function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <a
+            href={site.oldSite}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Portfolioning eski versiyasi"
+            className="btn-ghost h-9 px-3.5 text-[13px] text-muted hover:text-fg"
+          >
+            Old one <span aria-hidden>↗</span>
+            <span className="sr-only">(opens the previous version of this portfolio in a new tab)</span>
+          </a>
           <a href="#contact" className="btn-primary hidden h-9 px-4 text-[13px] sm:inline-flex">
             Let&apos;s talk
           </a>

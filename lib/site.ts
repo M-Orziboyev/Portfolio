@@ -3,13 +3,15 @@ export const site = {
   shortName: "MO",
   role: "Full-stack developer",
   location: "Andijan, Uzbekistan",
-  // Set NEXT_PUBLIC_SITE_URL in production; Vercel's own domain is used otherwise.
+  // NEXT_PUBLIC_SITE_URL wins; then Vercel's production domain; then the current live URL.
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "http://localhost:3000"),
+      : "https://muzaffar-portfolio.vercel.app"),
   githubUser: "M-Orziboyev",
+  /** The previous (React) version of this portfolio. */
+  oldSite: "https://muzaffar-orziboyev.vercel.app",
   description:
     "Full-stack developer from Uzbekistan building production web products with Next.js, React and Node.js — learning platforms, business tools and HR software.",
   socials: [
