@@ -10,6 +10,8 @@ export const site = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "https://muzaffar-portfolio.vercel.app"),
   githubUser: "M-Orziboyev",
+  /** The previous (React) version of this portfolio. */
+  oldSite: "https://muzaffar-orziboyev.vercel.app",
   description:
     "Full-stack developer from Uzbekistan building production web products with Next.js, React and Node.js — learning platforms, business tools and HR software.",
   socials: [
