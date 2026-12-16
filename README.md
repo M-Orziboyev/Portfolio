@@ -1,5 +1,36 @@
-<<<<<<<
-Powered by Muzaffar
+# Muzaffar Orziboyev — Portfolio
 
->>>>>>> 4fa9ef54c3f040f89ad84443193eb446cb2b435a
-# Portfolio
+Personal portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeScript** and **Tailwind CSS 4**.
+
+## Features
+
+- Featured work: **Eelem**, **Biznes Pro** and **Yulduz ATS**, each with its own case-study page (`/work/[slug]`)
+- Live GitHub section: contribution calendar, streaks and latest public commits, regenerated every 10 minutes (ISR)
+- Resume page with inline PDF and download
+- SEO: metadata, Open Graph image, `sitemap.xml`, `robots.txt`
+- Accessible and responsive (375px → desktop), honours `prefers-reduced-motion`
+
+## Getting started
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start
+```
+
+## Editing content
+
+| What | Where |
+| --- | --- |
+| Projects & case studies | `lib/projects.ts` (images in `public/images/projects/<slug>/`) |
+| Name, socials, skills, timeline | `lib/site.ts` |
+| Resume | `public/resume.pdf` |
+
+## Environment variables (optional)
+
+| Name | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL used in metadata and the sitemap |
+| `GITHUB_TOKEN` | Any GitHub token (no scopes) — raises the API limit for the commits feed |
+
+Deploy on [Vercel](https://vercel.com): import the repo, no extra configuration needed.

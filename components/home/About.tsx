@@ -1,0 +1,81 @@
+import Image from "next/image";
+import { site, skills, timeline } from "@/lib/site";
+
+export function About() {
+  return (
+    <section id="about" className="border-t border-line">
+      <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+        <div className="grid gap-14 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
+          <div>
+            <p className="eyebrow">About</p>
+            <h2 className="mt-4 font-display text-[clamp(2.4rem,6vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.04em]">
+              Maths brain,
+              <br />
+              <span className="font-serif font-normal italic text-accent">product heart.</span>
+            </h2>
+
+            <div className="relative mt-10 w-fit">
+              <div aria-hidden className="absolute inset-4 -z-10 rounded-full bg-accent/30 blur-3xl" />
+              <Image
+                src="/images/avatar.svg"
+                alt={`Illustrated avatar of ${site.name}`}
+                width={220}
+                height={220}
+                className="rounded-[2rem] border border-line bg-panel p-4"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-6 text-lg leading-relaxed text-muted">
+            <p>
+              I&apos;m <span className="text-fg">{site.name}</span>, a full-stack developer from{" "}
+              <span className="text-fg">{site.location}</span>. Maths and physics hooked me when I was seven; code took
+              over at twelve — and I&apos;ve been building ever since.
+            </p>
+            <p>
+              Today I design and ship complete products: the interface, the API, the payments, the bots and the
+              deploys. I care about the details users feel — speed, clarity, and interfaces that work in their own
+              language.
+            </p>
+            <p>
+              Outside the editor you&apos;ll find me solving maths problems, learning from MIT OpenCourseWare, or
+              travelling.
+            </p>
+            <blockquote className="border-l-2 border-accent pl-5 font-serif text-2xl italic text-fg">
+              “Strive to build things that make a difference.”
+            </blockquote>
+          </div>
+        </div>
+
+        {/* Skills */}
+        <div className="mt-24 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {Object.entries(skills).map(([group, list]) => (
+            <div key={group} className="bg-ink p-6 sm:p-8">
+              <h3 className="eyebrow text-fg">{group}</h3>
+              <ul className="mt-5 space-y-2.5">
+                {list.map((s) => (
+                  <li key={s} className="flex items-center gap-2.5 text-[15px]">
+                    <span aria-hidden className="size-1 rounded-full bg-accent" />
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* Journey */}
+        <ol className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {timeline.map((t) => (
+            <li key={t.title} className="relative border-t border-line-strong pt-5">
+              <span aria-hidden className="absolute -top-[5px] left-0 size-2.5 rounded-full bg-accent" />
+              <p className="font-mono text-xs text-accent">{t.period}</p>
+              <h3 className="mt-2 font-medium">{t.title}</h3>
+              <p className="mt-1.5 text-sm text-muted">{t.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
