@@ -13,7 +13,7 @@ export const site = {
   /** The previous (React) version of this portfolio. */
   oldSite: "https://muzaffar-orziboyev.vercel.app",
   description:
-    "Full-stack developer from Uzbekistan building production web products with Next.js, React and Node.js — learning platforms, business tools and HR software.",
+    "Full-stack developer from Uzbekistan building production web products with Next.js, React and Node.js — learning platforms, business tools and HR software — and AI agents with RAG, LangGraph and MCP.",
   socials: [
     { label: "GitHub", href: "https://github.com/M-Orziboyev", handle: "@M-Orziboyev" },
     { label: "X / Twitter", href: "https://x.com/Muzaffar_junior", handle: "@Muzaffar_junior" },
@@ -24,6 +24,7 @@ export const site = {
 export const nav = [
   { label: "Work", href: "/#work" },
   { label: "About", href: "/#about" },
+  { label: "Certificates", href: "/#certificates" },
   { label: "Activity", href: "/#activity" },
   { label: "Resume", href: "/resume" },
 ] as const;
@@ -31,13 +32,14 @@ export const nav = [
 export const skills = {
   Frontend: ["Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "Redux Toolkit", "SWR"],
   Backend: ["Node.js", "Express", "REST APIs", "MongoDB", "Firebase", "PHP", "Auth / JWT"],
+  "AI engineering": ["RAG & vector databases", "LangChain & LangGraph", "CrewAI · AutoGen · BeeAI", "AI agents & MCP", "Multimodal generative AI"],
   Product: ["Stripe payments", "Telegram bots", "i18n", "PDF & document generation", "Dashboards & analytics"],
   Tools: ["Git & GitHub", "Vercel", "Render", "Postman", "Figma", "WebStorm", "VS Code"],
 } as const;
 
 export const timeline = [
   { period: "Now", title: "Building production products", text: "Eelem, Biznes Pro and Yulduz ATS — three live Next.js products used by real people." },
-  { period: "Ongoing", title: "Najot Ta'lim & Udemy", text: "Deepening full-stack engineering: Node.js, databases, architecture." },
-  { period: "2021 — 2022", title: "Mohirdev", text: "Modern JavaScript, React and front-end tooling (Webpack, Axios)." },
-  { period: "2020 — 2021", title: "IT Park", text: "Programming foundations — the start of the journey." },
+  { period: "2026", title: "IBM RAG and Agentic AI", text: "Professional Certificate (10 courses): RAG, vector databases, LangChain, LangGraph, multi-agent systems and MCP." },
+  { period: "MERN stack", title: "Sammi Academy", text: "MongoDB, Express, React and Node.js with Samar Badriddinov.", links: [{ label: "mern.sammi.academy", href: "https://mern.sammi.academy" }, { label: "sammi.academy", href: "https://sammi.academy" }] },
+  { period: "2021 — 2023", title: "IT Park", text: "Frontend and backend development." },
 ] as const;

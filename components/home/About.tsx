@@ -34,7 +34,8 @@ export function About() {
             </p>
             <p>
               Today I design and ship complete products: the interface, the API, the payments, the bots and the
-              deploys. I care about the details users feel — speed, clarity, and interfaces that work in their own
+              deploys. Lately I&apos;ve gone deep into AI engineering — RAG, vector databases and agents built
+              with LangChain, LangGraph, CrewAI and MCP. I care about the details users feel — speed, clarity, and interfaces that work in their own
               language.
             </p>
             <p>
@@ -48,9 +49,9 @@ export function About() {
         </div>
 
         {/* Skills */}
-        <div className="mt-24 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-24 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
           {Object.entries(skills).map(([group, list]) => (
-            <div key={group} className="bg-ink p-6 sm:p-8">
+            <div key={group} className="bg-ink p-6 sm:p-7">
               <h3 className="eyebrow text-fg">{group}</h3>
               <ul className="mt-5 space-y-2.5">
                 {list.map((s) => (
@@ -72,6 +73,21 @@ export function About() {
               <p className="font-mono text-xs text-accent">{t.period}</p>
               <h3 className="mt-2 font-medium">{t.title}</h3>
               <p className="mt-1.5 text-sm text-muted">{t.text}</p>
+              {"links" in t && (
+                <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs">
+                  {t.links.map((l) => (
+                    <a
+                      key={l.href}
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent"
+                    >
+                      {l.label} ↗
+                    </a>
+                  ))}
+                </p>
+              )}
             </li>
           ))}
         </ol>

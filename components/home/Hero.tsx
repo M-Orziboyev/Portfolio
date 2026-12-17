@@ -4,7 +4,7 @@ import { Spotlight } from "@/components/Spotlight";
 import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
-const roles = ["learning platforms", "business tools", "HR software", "Telegram bots", "real products"] as const;
+const roles = ["learning platforms", "business tools", "HR software", "AI agents", "Telegram bots", "real products"] as const;
 
 export function Hero() {
   return (
