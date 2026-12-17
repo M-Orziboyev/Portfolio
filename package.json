@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "resume": "node scripts/build-resume.cjs"
   },
   "dependencies": {
     "next": "^16.5.2",

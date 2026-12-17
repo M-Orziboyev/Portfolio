@@ -7,13 +7,22 @@ export function BrowserFrame({
   alt,
   priority = false,
   sizes = "(min-width: 1024px) 600px, 92vw",
+  bare = false,
 }: {
   url: string;
   src: string;
   alt: string;
   priority?: boolean;
   sizes?: string;
+  bare?: boolean;
 }) {
+  if (bare) {
+    return (
+      <figure className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line-strong shadow-[0_30px_80px_-20px_rgb(0_0_0/0.7)]">
+        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+      </figure>
+    );
+  }
   const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
   return (
     <figure className="overflow-hidden rounded-2xl border border-line-strong bg-panel-2 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.7)]">

@@ -24,7 +24,7 @@ npm run build && npm start
 | --- | --- |
 | Projects & case studies | `lib/projects.ts` (images in `public/images/projects/<slug>/`) |
 | Name, socials, skills, timeline | `lib/site.ts` |
-| Resume | `public/resume.pdf` |
+| Resume | `resume/resume.html` → `npm run resume` regenerates `public/resume.pdf` (needs Playwright + Chromium) |
 
 ## Environment variables (optional)
 

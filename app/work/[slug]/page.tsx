@@ -60,7 +60,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           </p>
           <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "160ms" }}>
             <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn-primary">
-              Visit live site <span aria-hidden>↗</span>
+              {p.liveLabel ?? "Visit live site"} <span aria-hidden>↗</span>
             </a>
             {p.repo && (
               <a href={p.repo} target="_blank" rel="noopener noreferrer" className="btn-ghost">
@@ -70,7 +70,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           </div>
 
           <div className="rise mt-16" style={{ animationDelay: "220ms" }}>
-            <BrowserFrame url={p.live} src={p.cover.src} alt={p.cover.alt} priority sizes="(min-width: 1152px) 1088px, 94vw" />
+            <BrowserFrame bare={p.frame === "bare"} url={p.live} src={p.cover.src} alt={p.cover.alt} priority sizes="(min-width: 1152px) 1088px, 94vw" />
           </div>
         </div>
       </header>
