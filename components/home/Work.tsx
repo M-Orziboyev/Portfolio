@@ -14,8 +14,8 @@ export function Work() {
           </h2>
         </div>
         <p className="max-w-sm text-muted">
-          Three products I&apos;m building right now — each live, each solving a real problem for people in
-          Uzbekistan and beyond.
+          Products and AI agents I&apos;m building right now — each live, each solving a real problem for people
+          in Uzbekistan and beyond.
         </p>
       </div>
 
@@ -131,7 +131,7 @@ function FeaturedCard({ project: p, index }: { project: Project; index: number }
               Read the case study <span aria-hidden>→</span>
             </Link>
             <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-              Visit live site <span aria-hidden>↗</span>
+              {p.liveLabel ?? "Visit live site"} <span aria-hidden>↗</span>
             </a>
           </div>
         </div>
@@ -142,7 +142,7 @@ function FeaturedCard({ project: p, index }: { project: Project; index: number }
           aria-hidden
           className="block self-center transition-transform duration-700 ease-out-expo group-hover:-translate-y-1.5 group-hover:rotate-[-0.6deg]"
         >
-          <BrowserFrame url={p.live} src={p.cover.src} alt={p.cover.alt} priority={index === 0} />
+          <BrowserFrame bare={p.frame === "bare"} url={p.live} src={p.cover.src} alt={p.cover.alt} priority={index === 0} />
         </Link>
       </div>
     </article>

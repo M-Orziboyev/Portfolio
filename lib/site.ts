@@ -15,6 +15,7 @@ export const site = {
   description:
     "Full-stack developer from Uzbekistan building production web products with Next.js, React and Node.js — learning platforms, business tools and HR software — and AI agents with RAG, LangGraph and MCP.",
   socials: [
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/muzaffar-orziboyev-700b76202", handle: "Muzaffar Orziboyev" },
     { label: "GitHub", href: "https://github.com/M-Orziboyev", handle: "@M-Orziboyev" },
     { label: "X / Twitter", href: "https://x.com/Muzaffar_junior", handle: "@Muzaffar_junior" },
     { label: "Instagram", href: "https://www.instagram.com/monarx.m", handle: "@monarx.m" },
@@ -38,7 +39,7 @@ export const skills = {
 } as const;
 
 export const timeline = [
-  { period: "Now", title: "Building production products", text: "Eelem, Biznes Pro and Yulduz ATS — three live Next.js products used by real people." },
+  { period: "Now", title: "Building production products", text: "Eelem, Biznes Pro, Yulduz ATS and an autonomous LinkedIn AI agent — all live, all used every day." },
   { period: "2026", title: "IBM RAG and Agentic AI", text: "Professional Certificate (10 courses): RAG, vector databases, LangChain, LangGraph, multi-agent systems and MCP." },
   { period: "MERN stack", title: "Sammi Academy", text: "MongoDB, Express, React and Node.js with Samar Badriddinov.", links: [{ label: "mern.sammi.academy", href: "https://mern.sammi.academy" }, { label: "sammi.academy", href: "https://sammi.academy" }] },
   { period: "2021 — 2023", title: "IT Park", text: "Frontend and backend development." },

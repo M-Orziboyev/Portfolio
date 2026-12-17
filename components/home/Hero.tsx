@@ -22,7 +22,7 @@ export function Hero() {
             <span className="ping absolute inline-flex size-full rounded-full bg-live" />
             <span className="relative inline-flex size-2 rounded-full bg-live" />
           </span>
-          {site.location} · Shipping 3 products in production
+          {site.location} · {projects.length} projects live in production
         </p>
 
         <h1

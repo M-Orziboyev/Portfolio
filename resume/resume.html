@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!--
+  Source of public/resume.pdf. To update the PDF: edit this file, then run
+  `npm run resume` (needs Playwright with Chromium), or open it in Chrome →
+  Print → Save as PDF (A4, margins: none, background graphics: on).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Muzaffar Orziboyev — Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #111114; --muted: #5d5c66; --line: #e4e2ea; --accent: #6d4fe0; --soft: #f4f1fd; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Inter, system-ui, sans-serif; color: var(--ink); font-size: 9.1pt; line-height: 1.42; }
+  .page { width: 210mm; min-height: 297mm; padding: 13mm 14mm 11mm; display: grid; grid-template-columns: 1fr 58mm; gap: 0 9mm; grid-template-rows: auto 1fr; }
+  header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 5mm; margin-bottom: 5mm; border-bottom: 2px solid var(--ink); }
+  h1 { font-size: 25pt; letter-spacing: -0.03em; line-height: 1; font-weight: 700; }
+  .role { margin-top: 2mm; font-size: 11pt; color: var(--accent); font-weight: 600; }
+  .contact { text-align: right; font-size: 8.4pt; line-height: 1.6; color: var(--muted); }
+  .contact a { color: var(--ink); text-decoration: none; }
+  h2 { font-family: "JetBrains Mono", monospace; font-size: 7.6pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin: 0 0 2.6mm; font-weight: 500; }
+  section + section { margin-top: 5mm; }
+  .summary { color: #2b2a31; }
+  .item { margin-bottom: 3.6mm; break-inside: avoid; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .item h3 { font-size: 10.2pt; font-weight: 700; letter-spacing: -0.01em; }
+  .item h3 span { font-weight: 500; color: var(--muted); font-size: 8.8pt; }
+  .meta { font-size: 8pt; color: var(--muted); white-space: nowrap; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  ul { padding-left: 3.6mm; margin-top: 1mm; }
+  li { margin: 0.6mm 0; }
+  li::marker { color: var(--accent); }
+  .stack { margin-top: 1mm; font-family: "JetBrains Mono", monospace; font-size: 7.3pt; color: var(--muted); }
+  aside { border-left: 1px solid var(--line); padding-left: 6mm; }
+  .skills p { margin-bottom: 2.4mm; }
+  .skills b { display: block; font-size: 8.2pt; }
+  .skills span { color: var(--muted); font-size: 8.2pt; }
+  .cert { background: var(--soft); border-radius: 2.5mm; padding: 3mm; margin-bottom: 2.6mm; }
+  .cert b { display: block; font-size: 9pt; line-height: 1.3; }
+  .cert small { color: var(--muted); font-size: 7.6pt; }
+  .cert a { color: var(--accent); font-size: 7.4pt; text-decoration: none; }
+  .courses { list-style: none; padding: 0; font-size: 7.9pt; }
+  .courses li { padding: 0.9mm 0; border-bottom: 1px solid var(--line); margin: 0; }
+  .edu .item h3 { font-size: 8.8pt; }
+  .edu .item { margin-bottom: 2.6mm; }
+  .edu .item p { color: var(--muted); font-size: 8.2pt; }
+  .edu .item a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>Muzaffar Orziboyev</h1>
+      <p class="role">Full-stack developer · AI agents</p>
+    </div>
+    <div class="contact">
+      Andijan, Uzbekistan<br />
+      <a href="mailto:muzaffarorziboyev@gmail.com">muzaffarorziboyev@gmail.com</a><br />
+      <a href="https://orziboyev-m.vercel.app">orziboyev-m.vercel.app</a><br />
+      <a href="https://github.com/M-Orziboyev">github.com/M-Orziboyev</a><br />
+      <a href="https://www.linkedin.com/in/muzaffar-orziboyev-700b76202">linkedin.com/in/muzaffar-orziboyev-700b76202</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Profile</h2>
+      <p class="summary">
+        Full-stack developer who ships complete products — interface, API, payments, bots and deploys. I build with
+        Next.js, React, TypeScript and Node.js, and design AI agents with RAG, LangGraph and MCP. Four of my projects
+        are live in production today, from an EdTech platform to an autonomous LinkedIn agent. I also teach
+        programming for free at a local IT club.
+      </p>
+    </section>
+
+    <section>
+      <h2>Projects in production</h2>
+
+      <div class="item">
+        <div class="item-head">
+          <h3>Eelem <span>— online-learning platform</span></h3>
+          <span class="meta"><a href="https://eelem-client.vercel.app">eelem-client.vercel.app</a></span>
+        </div>
+        <ul>
+          <li>Course catalogue with filters, lesson player with progress tracking, reviews, books and articles.</li>
+          <li>Cart and Stripe checkout; student, instructor and admin roles with NextAuth + JWT.</li>
+          <li>Separate Express REST API on Render; multilingual UI (i18next) with dark mode.</li>
+        </ul>
+        <p class="stack">Next.js 16 · React · Redux Toolkit · SWR · Node.js · Express · Stripe · NextAuth</p>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <h3>Biznes Pro <span>— business-planning SaaS</span></h3>
+          <span class="meta"><a href="https://business-pro-nu.vercel.app">business-pro-nu.vercel.app</a></span>
+        </div>
+        <ul>
+          <li>Turns a business idea into a full plan in 1–2 minutes: profit, break-even, 12-month cash flow.</li>
+          <li>Tax-regime advisor (turnover tax vs VAT), market score with SWOT and a 4-stage launch roadmap.</li>
+          <li>Generates registration guides, contracts, offers and investor plans, printable to PDF.</li>
+        </ul>
+        <p class="stack">Next.js 16 · TypeScript · Tailwind CSS · Radix UI · Zod · AI-assisted estimates</p>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <h3>Yulduz ATS <span>— HR &amp; recruiting CRM</span></h3>
+          <span class="meta"><a href="https://crm-hr-five.vercel.app">crm-hr-five.vercel.app</a></span>
+        </div>
+        <ul>
+          <li>Candidates apply through a Telegram bot; applications land in a per-vacancy kanban pipeline.</li>
+          <li>PDF CV viewer with blind scorecards, interview reminders over Telegram, role-based access.</li>
+          <li>Live hiring analytics — funnel conversion, time-to-hire, sources — with Excel export.</li>
+        </ul>
+        <p class="stack">Next.js 16 · TypeScript · Tailwind CSS · Base UI · Telegram Bot API</p>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <h3>LinkedIn AI Agent <span>— autonomous content agent</span></h3>
+          <span class="meta">runs 3× a week</span>
+        </div>
+        <ul>
+          <li>Researches a fresh news story with Claude's web search, then writes an Uzbek post as structured JSON.</li>
+          <li>Renders a branded 1080×1350 animated card (5 templates) and publishes it via the LinkedIn API.</li>
+          <li>Scheduled on GitHub Actions with backup runs, dry-run mode and history; ~$0.10–0.30 per post.</li>
+        </ul>
+        <p class="stack">Python · Claude API · Pydantic · Pillow · LinkedIn API · OAuth 2.0 · GitHub Actions</p>
+      </div>
+    </section>
+
+  </main>
+
+  <aside>
+    <section class="skills">
+      <h2>Skills</h2>
+      <p><b>Frontend</b><span>Next.js, React, TypeScript, JavaScript, Tailwind CSS, Redux Toolkit, SWR, React Native (Expo)</span></p>
+      <p><b>Backend</b><span>Node.js, Express, REST APIs, MongoDB, Firebase, PHP, auth / JWT</span></p>
+      <p><b>AI engineering</b><span>RAG &amp; vector databases, LangChain, LangGraph, CrewAI, AutoGen, BeeAI, MCP, Claude API, multimodal AI</span></p>
+      <p><b>Product</b><span>Stripe payments, Telegram bots, i18n, PDF generation, dashboards</span></p>
+      <p><b>Tools</b><span>Git &amp; GitHub, GitHub Actions, Vercel, Render, Postman, Figma</span></p>
+    </section>
+
+    <section>
+      <h2>Certificates</h2>
+      <div class="cert">
+        <b>IBM RAG and Agentic AI</b>
+        <small>Professional Certificate · Dec 2026</small><br />
+        <a href="https://coursera.org/verify/professional-cert/APUI4NWZJQEX">coursera.org/verify/professional-cert/APUI4NWZJQEX</a>
+      </div>
+      <ul class="courses">
+        <li>Build AI Agents using MCP</li>
+        <li>Agentic AI with LangGraph, CrewAI, AutoGen and BeeAI</li>
+        <li>Agentic AI with LangChain and LangGraph</li>
+        <li>Advanced RAG with Vector Databases and Retrievers</li>
+        <li>Build Multimodal Generative AI Applications</li>
+      </ul>
+    </section>
+    <section class="edu">
+      <h2>Education</h2>
+      <div class="item">
+        <h3>Sammi Academy — MERN stack</h3>
+        <p>MongoDB, Express, React, Node.js with Samar Badriddinov · <a href="https://mern.sammi.academy">mern.sammi.academy</a></p>
+      </div>
+      <div class="item">
+        <h3>IT Park · 2021 — 2023</h3>
+        <p>Frontend and backend development.</p>
+      </div>
+    </section>
+  </aside>
+</div>
+</body>
+</html>
