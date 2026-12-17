@@ -40,7 +40,9 @@ export async function Activity() {
         {contrib ? (
           <>
             <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line lg:grid-cols-4">
-              <Stat label="Contributions in the last year" value={contrib.total.toLocaleString("en-US")} />
+              <Stat
+                label={contrib.includesPrivate ? "Contributions in the last year, private included" : "Contributions in the last year"}
+                value={contrib.total.toLocaleString("en-US")} />
               {contrib.currentStreak > 1 ? (
                 <Stat label="Current streak" value={`${contrib.currentStreak} days`} />
               ) : (
@@ -60,7 +62,7 @@ export async function Activity() {
 
         <div className="mt-14">
           <div className="flex items-baseline justify-between gap-4 border-b border-line pb-4">
-            <h3 className="font-display text-2xl font-semibold tracking-tight">Latest public commits</h3>
+            <h3 className="font-display text-2xl font-semibold tracking-tight">Latest commits</h3>
             <p className="font-mono text-xs text-dim">Refreshed every 10 min</p>
           </div>
           {commits && commits.length > 0 ? (
@@ -154,25 +156,41 @@ function Calendar({ days }: { days: Day[] }) {
 function CommitList({ commits }: { commits: Commit[] }) {
   return (
     <ol className="mt-2 divide-y divide-line">
-      {commits.map((c) => (
-        <li key={`${c.repo}-${c.sha}`}>
-          <a
-            href={c.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 py-4"
-          >
+      {commits.map((c) => {
+        const body = (
+          <>
             <span className="font-mono text-xs text-accent">{c.sha}</span>
             <span className="min-w-0">
-              <span className="block truncate group-hover:text-fg">{c.message}</span>
-              <span className="block font-mono text-xs text-dim">{c.repo}</span>
+              <span className={`block truncate ${c.message ? "group-hover:text-fg" : "text-muted"}`}>
+                {c.message ?? "Commit to a private repository"}
+              </span>
+              <span className="flex items-center gap-2 font-mono text-xs text-dim">
+                {c.repo}
+                {c.private && (
+                  <span className="rounded-full border border-line px-1.5 py-px text-[10px] uppercase tracking-wider">
+                    private
+                  </span>
+                )}
+              </span>
             </span>
             <time dateTime={c.date} className="whitespace-nowrap font-mono text-xs text-dim">
               {timeAgo(c.date)}
             </time>
-          </a>
-        </li>
-      ))}
+          </>
+        );
+        const cls = "group grid grid-cols-[auto_1fr_auto] items-center gap-4 py-4";
+        return (
+          <li key={`${c.repo}-${c.sha}`}>
+            {c.url ? (
+              <a href={c.url} target="_blank" rel="noopener noreferrer" className={cls}>
+                {body}
+              </a>
+            ) : (
+              <div className={cls}>{body}</div>
+            )}
+          </li>
+        );
+      })}
     </ol>
   );
 }

@@ -31,6 +31,6 @@ npm run build && npm start
 | Name | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL used in metadata and the sitemap |
-| `GITHUB_TOKEN` | Any GitHub token (no scopes) — raises the API limit for the commits feed |
+| `GITHUB_TOKEN` | Your own GitHub token (classic: `repo` + `read:user`). Adds private contributions to the calendar and private repos to the commit feed, without their messages |
 
 Deploy on [Vercel](https://vercel.com): import the repo, no extra configuration needed.
