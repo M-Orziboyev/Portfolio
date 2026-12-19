@@ -83,3 +83,41 @@ export const certificates: Certificate[] = [
     topics: ["Multimodal AI", "Text, image & speech", "Generative AI"],
   },
 ];
+
+/** IT Park course certificates (paper certificates, scanned). No online verification: the ID is printed on each one. */
+export type LocalCertificate = {
+  title: string;
+  issuer: string;
+  date: string;
+  credentialId: string;
+  image: string;
+  width: number;
+  height: number;
+  pdf: string;
+  topics: string[];
+};
+
+export const itParkCertificates: LocalCertificate[] = [
+  {
+    title: "Frontend Development",
+    issuer: "IT Park · IT Center",
+    date: "Apr 2022",
+    credentialId: "C1586",
+    image: "/images/certificates/it-park-frontend.webp",
+    width: 1000,
+    height: 666,
+    pdf: "/certificates/it-park-frontend.pdf",
+    topics: ["HTML & CSS", "JavaScript", "Responsive UI"],
+  },
+  {
+    title: "Backend Development",
+    issuer: "IT Park · IT Center",
+    date: "Jul 2022",
+    credentialId: "C3591",
+    image: "/images/certificates/it-park-backend.webp",
+    width: 1000,
+    height: 737,
+    pdf: "/certificates/it-park-backend.pdf",
+    topics: ["Server-side", "APIs", "Databases"],
+  },
+];

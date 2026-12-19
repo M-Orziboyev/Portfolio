@@ -37,7 +37,7 @@ export const projects: Project[] = [
   {
     slug: "eelem",
     name: "Eelem",
-    tagline: "A full online-learning platform: courses, interactive books, articles and paid enrolment.",
+    tagline: "A full-stack EdTech / LMS platform: courses, books and articles, AI-generated courses, and local payments with Payme and Click.",
     kind: "EdTech platform",
     year: "2026",
     status: "Live",
@@ -49,34 +49,35 @@ export const projects: Project[] = [
       { src: "/images/projects/eelem/catalog.webp", alt: "Featured courses carousel on Eelem" },
     ],
     summary:
-      "Eelem is a production learning platform where students discover courses, enrol for free or pay through Stripe, and follow their progress lesson by lesson — alongside interactive books and articles. It is a real two-part system: a Next.js 16 client on Vercel talking to its own Node.js/Express REST API, with roles for students, instructors and admins.",
+      "Eelem is a production learning platform where students discover courses, enrol for free or pay in so'm through Payme and Click, and follow their progress lesson by lesson — alongside interactive books and articles. It is a real two-part system: a Next.js 16 client on Vercel talking to its own Node.js/Express REST API, with roles for students, instructors and admins.",
     problem:
       "Most local course sites are a landing page with a payment link. Eelem treats learning as a product: a searchable catalogue, a real player with progress, reviews, a cart and checkout, an instructor path and an admin side — all fast, multilingual and pleasant in both light and dark mode.",
     highlights: [
       { title: "Searchable catalogue", text: "Category chips, level, rating and language filters, sorting, and grid/list views across courses, books and articles." },
-      { title: "Cart & Stripe checkout", text: "Free courses enrol in one click; paid ones go through a cart and Stripe checkout, with plans (Basic, Pro, Enterprise) ready to grow into." },
-      { title: "Learning experience", text: "Lesson player with progress tracking, “My courses”, video lessons and course reviews and ratings." },
-      { title: "Accounts & roles", text: "Session-based auth with NextAuth and JWT, a “Become instructor” flow, and an admin area served by dedicated API routes." },
-      { title: "Multilingual & themed", text: "i18next translations and a system-aware dark mode, so the whole platform adapts to the learner." },
+      { title: "Local payments in UZS", text: "Free courses enrol in one click; paid ones go through a cart and checkout with Payme and Click — the payment apps people in Uzbekistan actually use." },
+      { title: "AI-generated courses", text: "Course structure and lessons can be generated with AI, so instructors start from a solid draft instead of a blank page." },
+      { title: "Learning experience", text: "Lesson player with progress tracking, “My courses”, course reviews and ratings, and video lessons hosted on Cloudflare R2." },
+      { title: "Accounts & roles", text: "OAuth sign-in with NextAuth and JWT, a “Become instructor” flow, and an admin area served by dedicated API routes." },
       { title: "Separated backend", text: "An Express REST API (auth, courses, books, admin) deployed on Render, consumed with SWR caching and Redux Toolkit state." },
     ],
     stack: [
       { group: "Frontend", items: ["Next.js 16", "React", "Redux Toolkit", "SWR", "i18next"] },
       { group: "Backend", items: ["Node.js", "Express", "REST API", "JWT"] },
-      { group: "Auth & payments", items: ["NextAuth", "Stripe"] },
+      { group: "Auth & payments", items: ["NextAuth (OAuth)", "Payme", "Click"] },
+      { group: "Media & AI", items: ["Cloudflare R2 video", "AI-generated courses"] },
       { group: "Hosting", items: ["Vercel", "Render"] },
     ],
     facts: [
-      { value: "2", label: "apps: client + API" },
+      { value: "AI", label: "generated courses" },
       { value: "3", label: "user roles" },
-      { value: "Stripe", label: "payments" },
+      { value: "Payme · Click", label: "UZS payments" },
     ],
   },
   {
     slug: "biznes-pro",
     name: "Biznes Pro",
     tagline: "Turns a business idea into a financial model, tax plan, market analysis and ready legal documents — in about two minutes.",
-    kind: "Business-planning SaaS",
+    kind: "Business consulting & analysis SaaS",
     year: "2026",
     status: "Live",
     live: "https://business-pro-nu.vercel.app",
@@ -89,18 +90,19 @@ export const projects: Project[] = [
     summary:
       "Biznes Pro is a strategic business-consulting platform built for the Uzbek market — sole proprietors (YaTT) and LLCs (MChJ). You enter four fields — the idea, industry, city and starting capital — and get a complete plan: profit, break-even point, a 12-month cash-flow forecast, the cheaper tax regime, a demand score with SWOT, a four-stage launch roadmap and generated documents.",
     problem:
-      "Opening a business in Uzbekistan usually means paying a consultant for a spreadsheet and a lawyer for templates. Biznes Pro gives founders the same answers instantly, and keeps the numbers honest: AI only proposes the first assumptions, while every profit, tax and break-even figure comes from exact formulas the founder can tweak.",
+      "Opening a business in Uzbekistan usually means paying a consultant for a spreadsheet and a lawyer for templates. Biznes Pro gives founders the same answers instantly, and keeps the numbers honest: Claude (Anthropic API) only proposes the first assumptions, while every profit, tax and break-even figure comes from exact formulas the founder can tweak.",
     highlights: [
       { title: "Live financial simulator", text: "Move monthly sales or average check and profit, break-even and cash flow recalculate instantly." },
       { title: "Tax regime advisor", text: "Compares turnover tax against VAT + profit tax for the specific business and recommends the cheaper one, checking the turnover limit in so'm." },
       { title: "Market analysis", text: "A demand score out of 100, competitors and a SWOT breakdown by city and industry." },
       { title: "Launch roadmap", text: "Four stages from idea to first ten customers, each with concrete tasks you can tick off." },
       { title: "Document generator", text: "LLC/sole-proprietor registration guide, employment contract, commercial offer and investor business plan — written from the project's own numbers, editable and printable to PDF." },
-      { title: "Uzbek-first product", text: "Fully localised for Uzbek founders, with validated forms and a personal cabinet that keeps every project." },
+      { title: "Uzbek-first product", text: "Written in Uzbek for Uzbek founders, with validated forms and a personal cabinet that keeps every project in Neon PostgreSQL, with Upstash for fast caching." },
     ],
     stack: [
       { group: "Frontend", items: ["Next.js 16", "React", "TypeScript", "Tailwind CSS", "Radix UI"] },
-      { group: "Logic", items: ["Zod validation", "Financial formulas engine", "AI-assisted estimates"] },
+      { group: "AI & logic", items: ["Anthropic API (Claude)", "Financial formulas engine", "Zod validation"] },
+      { group: "Data", items: ["Neon PostgreSQL", "Upstash Redis"] },
       { group: "Platform", items: ["JWT auth", "Print-to-PDF documents", "Vercel"] },
     ],
     facts: [
@@ -163,7 +165,7 @@ export const projects: Project[] = [
       { src: "/images/projects/linkedin-agent/cheatsheet.webp", alt: "A 9-card cheat-sheet infographic rendered by the agent" },
     ],
     summary:
-      "I handed my LinkedIn page to an AI agent I built. On a schedule, it searches the web for a fresh story about a major brand, AI or fintech, explains why it matters through economics and technology, writes the post in Uzbek with Claude, renders a branded animated card for it and publishes it through the LinkedIn API — then records what it posted so it never repeats itself.",
+      "As a 30-day experiment, I handed my LinkedIn page to an AI agent I built to post about software engineering and economics. On a schedule, it searches the web for a fresh story about a major brand, AI or fintech, explains why it matters through economics and technology, writes the post in Uzbek with Claude, renders a branded animated card for it and publishes it through the LinkedIn API — then records what it posted so it never repeats itself.",
     problem:
       "Posting consistently is the hardest part of building an audience: finding a topic, writing something worth reading and designing a visual takes hours every time. This agent does the whole pipeline end to end for about $0.10–0.30 a post, while staying honest — it uses only real facts about me, is told never to invent statistics, and every post says openly that an AI agent prepared it.",
     highlights: [

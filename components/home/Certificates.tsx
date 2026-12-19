@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { certificates, professionalCert as pro } from "@/lib/certificates";
+import { certificates, itParkCertificates, professionalCert as pro } from "@/lib/certificates";
 
 export function Certificates() {
   return (
@@ -13,7 +13,7 @@ export function Certificates() {
             </h2>
           </div>
           <p className="max-w-sm text-muted">
-            Every certificate links to Coursera&apos;s own verification page, so you can check it in one click.
+            Every AI certificate links to Coursera&apos;s own verification page, so you can check it in one click. Below them are my IT Park certificates, where it all started.
           </p>
         </div>
 
@@ -119,6 +119,58 @@ export function Certificates() {
                       PDF<span className="sr-only"> of {c.title}</span>
                     </a>
                   )}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        {/* IT Park */}
+        <div className="mt-20 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+          <h3 className="font-display text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">IT Park · Full-stack foundations</h3>
+          <p className="font-mono text-xs text-dim">2022 · Tashkent</p>
+        </div>
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2">
+          {itParkCertificates.map((c) => (
+            <li key={c.credentialId} className="reveal flex flex-col rounded-3xl border border-line bg-panel/60 p-4">
+              <a
+                href={c.pdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={-1}
+                aria-hidden
+                className="group block overflow-hidden rounded-2xl border border-line bg-white"
+              >
+                <Image
+                  src={c.image}
+                  alt=""
+                  width={c.width}
+                  height={c.height}
+                  sizes="(min-width: 1024px) 520px, (min-width: 640px) 45vw, 90vw"
+                  className="aspect-[3/2] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </a>
+              <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
+                <p className="font-mono text-[11px] text-dim">
+                  {c.issuer} · {c.date} · ID {c.credentialId}
+                </p>
+                <h4 className="mt-2 font-medium leading-snug">{c.title}</h4>
+                <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Topics">
+                  {c.topics.map((t) => (
+                    <li key={t} className="chip">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto pt-5 text-sm">
+                  <a
+                    href={c.pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent"
+                  >
+                    View certificate ↗<span className="sr-only"> {c.title} from IT Park</span>
+                  </a>
                 </div>
               </div>
             </li>
