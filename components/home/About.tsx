@@ -50,7 +50,7 @@ export function About() {
         </div>
 
         {/* Facts */}
-        <div className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {aboutCards.map((c) => (
             <div key={c.title} className="reveal rounded-3xl border border-line bg-panel/60 p-6">
               <h3 className="eyebrow text-fg">{c.title}</h3>

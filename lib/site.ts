@@ -60,10 +60,6 @@ export const aboutCards = [
     ],
   },
   {
-    title: "Languages",
-    items: ["Uzbek — native, CEFR certificate (56)", "English — IELTS 5.5", "Russian — learning", "German — studied before"],
-  },
-  {
     title: "Community",
     items: ["Founder and lead of the IT club at TSUE", "Free coding classes every weekend"],
   },
