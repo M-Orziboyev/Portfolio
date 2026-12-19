@@ -1,11 +1,9 @@
-import { FaGithub, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { site } from "@/lib/site";
 
 const icons = {
   LinkedIn: FaLinkedinIn,
   GitHub: FaGithub,
-  "X / Twitter": FaXTwitter,
-  Instagram: FaInstagram,
 } as const;
 
 export function Footer() {
@@ -26,7 +24,7 @@ export function Footer() {
           message on any of these:
         </p>
 
-        <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-3 sm:grid-cols-2">
           {site.socials.map((s) => {
             const Icon = icons[s.label];
             return (
