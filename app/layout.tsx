@@ -31,7 +31,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    creator: "@Muzaffar_junior",
   },
 };
 

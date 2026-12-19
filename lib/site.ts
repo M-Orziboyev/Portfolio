@@ -18,8 +18,6 @@ export const site = {
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/muzaffar-orziboyev-700b76202", handle: "Muzaffar Orziboyev" },
     { label: "GitHub", href: "https://github.com/M-Orziboyev", handle: "@M-Orziboyev" },
-    { label: "X / Twitter", href: "https://x.com/Muzaffar_junior", handle: "@Muzaffar_junior" },
-    { label: "Instagram", href: "https://www.instagram.com/monarx.m", handle: "@monarx.m" },
   ],
 } as const;
 
