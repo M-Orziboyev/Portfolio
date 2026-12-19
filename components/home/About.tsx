@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { site, skills, timeline } from "@/lib/site";
+import { aboutCards, site, skills, timeline } from "@/lib/site";
 
 export function About() {
   return (
@@ -9,9 +9,9 @@ export function About() {
           <div>
             <p className="eyebrow">About</p>
             <h2 className="mt-4 font-display text-[clamp(2.4rem,6vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.04em]">
-              Maths brain,
+              Economist&apos;s mind,
               <br />
-              <span className="font-serif font-normal italic text-accent">product heart.</span>
+              <span className="font-serif font-normal italic text-accent">builder&apos;s hands.</span>
             </h2>
 
             <div className="relative mt-10 w-fit">
@@ -28,19 +28,20 @@ export function About() {
 
           <div className="space-y-6 text-lg leading-relaxed text-muted">
             <p>
-              I&apos;m <span className="text-fg">{site.name}</span>, a full-stack developer from{" "}
-              <span className="text-fg">{site.location}</span>. Maths and physics hooked me when I was seven; code took
-              over at twelve — and I&apos;ve been building ever since.
+              I&apos;m <span className="text-fg">{site.name}</span>, a 19-year-old full-stack developer from{" "}
+              {site.hometown}, now living in <span className="text-fg">Tashkent</span>. I&apos;m a second-year{" "}
+              <span className="text-fg">World Economy and International Economic Relations</span> student at Tashkent
+              State University of Economics (TSUE) — and the rest of the time, I build products.
             </p>
             <p>
-              Today I design and ship complete products: the interface, the API, the payments, the bots and the
-              deploys. Lately I&apos;ve gone deep into AI engineering — RAG, vector databases and agents built
-              with LangChain, LangGraph, CrewAI and MCP. I care about the details users feel — speed, clarity, and interfaces that work in their own
-              language.
+              I graduated from IT Park&apos;s two-year program and I&apos;m{" "}
+              <span className="text-fg">IBM-certified in RAG and Agentic AI</span>. I work across JavaScript and
+              TypeScript, React, Next.js and Node.js — plus Python, SQL and Stata for data. So I can ship the
+              interface, the API, the payments and the AI agent, and still read the economics behind them.
             </p>
             <p>
-              Outside the editor you&apos;ll find me solving maths problems, learning from MIT OpenCourseWare, or
-              travelling.
+              I also founded and lead the <span className="text-fg">IT club at TSUE</span>, where I teach free coding
+              classes every weekend.
             </p>
             <blockquote className="border-l-2 border-accent pl-5 font-serif text-2xl italic text-fg">
               “Strive to build things that make a difference.”
@@ -48,8 +49,25 @@ export function About() {
           </div>
         </div>
 
+        {/* Facts */}
+        <div className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {aboutCards.map((c) => (
+            <div key={c.title} className="reveal rounded-3xl border border-line bg-panel/60 p-6">
+              <h3 className="eyebrow text-fg">{c.title}</h3>
+              <ul className="mt-4 space-y-3 text-[15px] leading-snug text-muted">
+                {c.items.map((it) => (
+                  <li key={it} className="flex gap-2.5">
+                    <span aria-hidden className="mt-[0.45em] size-1 shrink-0 rounded-full bg-accent" />
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
         {/* Skills */}
-        <div className="mt-24 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-24 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {Object.entries(skills).map(([group, list]) => (
             <div key={group} className="bg-ink p-6 sm:p-7">
               <h3 className="eyebrow text-fg">{group}</h3>
@@ -66,7 +84,7 @@ export function About() {
         </div>
 
         {/* Journey */}
-        <ol className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-16 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {timeline.map((t) => (
             <li key={t.title} className="relative border-t border-line-strong pt-5">
               <span aria-hidden className="absolute -top-[5px] left-0 size-2.5 rounded-full bg-accent" />
