@@ -3,6 +3,7 @@ const items = [
   "React",
   "TypeScript",
   "Node.js",
+  "NestJS",
   "Express",
   "Tailwind CSS",
   "Redux Toolkit",

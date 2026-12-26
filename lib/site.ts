@@ -31,7 +31,7 @@ export const nav = [
 
 export const skills = {
   Frontend: ["Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "Redux Toolkit", "SWR"],
-  Backend: ["Node.js", "Express", "REST APIs", "PostgreSQL (Neon)", "MongoDB", "Redis (Upstash)", "OAuth / JWT"],
+  Backend: ["Node.js", "NestJS", "Express", "REST APIs", "PostgreSQL (Neon)", "MongoDB", "Redis (Upstash)", "OAuth / JWT"],
   "AI engineering": ["RAG & vector databases", "LangChain & LangGraph", "CrewAI · AutoGen · BeeAI", "AI agents & MCP", "Anthropic API"],
   "Data & economics": ["Python", "SQL", "Stata", "Econometrics", "Financial analysis"],
   Product: ["Payme & Click payments", "Telegram bots", "i18n", "PDF & document generation", "Dashboards & analytics"],
