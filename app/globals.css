@@ -268,3 +268,10 @@
 .prose-note > * + * {
   margin-top: 0.8em;
 }
+
+/* Admin editor fields */
+@layer components {
+  .field {
+    @apply block w-full rounded-xl border border-line-strong bg-panel px-4 py-3 text-base text-fg outline-none transition-colors placeholder:text-dim focus:border-accent;
+  }
+}

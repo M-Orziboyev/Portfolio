@@ -1,6 +1,10 @@
 # Blog content
 
-Everything on `/blog` comes from the Markdown files in this folder. Add a file, push, and Vercel rebuilds the site.
+Everything on `/blog` comes from the Markdown files in this folder.
+
+The easy way: open **`/admin`** on the site (phone or computer), sign in, write, press *Chop etish*. The editor commits the file here and Vercel rebuilds the site in a minute or two. It needs `ADMIN_PASSWORD` and `BLOG_GITHUB_TOKEN` set in Vercel (see `.env.example`).
+
+By hand: add a file as below and push.
 
 ## Articles: `content/articles/<slug>.md`
 

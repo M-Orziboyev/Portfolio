@@ -33,5 +33,7 @@ npm run build && npm start
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL used in metadata and the sitemap |
 | `GITHUB_TOKEN` | Your own GitHub token (classic: `repo` + `read:user`). Adds private contributions to the calendar and private repos to the commit feed, without their messages |
+| `ADMIN_PASSWORD` | Password for the blog editor at `/admin` |
+| `BLOG_GITHUB_TOKEN` | Fine-grained token with *Contents: Read and write* on this repo only. `/admin` commits each post with it; Vercel rebuilds on the commit |
 
 Deploy on [Vercel](https://vercel.com): import the repo, no extra configuration needed.
