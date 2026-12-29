@@ -70,7 +70,7 @@ export function Nav() {
               <Link
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`rounded-full px-4 py-2 text-sm transition-colors ${
+                className={`rounded-full px-3 py-2 text-sm transition-colors lg:px-4 ${
                   isActive(item.href) ? "bg-white/[0.08] text-fg" : "text-muted hover:text-fg"
                 }`}
               >
@@ -86,12 +86,12 @@ export function Nav() {
             target="_blank"
             rel="noopener noreferrer"
             title="Portfolioning eski versiyasi"
-            className="btn-ghost h-9 px-3.5 text-[13px] text-muted hover:text-fg"
+            className="btn-ghost h-9 whitespace-nowrap px-3.5 text-[13px] text-muted hover:text-fg"
           >
             Old one <span aria-hidden>↗</span>
             <span className="sr-only">(opens the previous version of this portfolio in a new tab)</span>
           </a>
-          <a href="#contact" className="btn-primary hidden h-9 px-4 text-[13px] sm:inline-flex">
+          <a href="#contact" className="btn-primary hidden h-9 whitespace-nowrap px-4 text-[13px] sm:inline-flex">
             Let&apos;s talk
           </a>
           <button
