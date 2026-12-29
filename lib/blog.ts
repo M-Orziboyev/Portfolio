@@ -58,12 +58,35 @@ function read(dir: string) {
   return fs
     .readdirSync(full)
     .filter((f) => f.endsWith(".md") && !f.startsWith("_"))
-    .map((f) => ({ id: f.replace(/\.md$/, ""), ...matter(fs.readFileSync(path.join(full, f), "utf8")) }));
+    .flatMap((f) => {
+      try {
+        return [{ id: f.replace(/\.md$/, ""), ...matter(fs.readFileSync(path.join(full, f), "utf8")) }];
+      } catch (e) {
+        console.error(`content/${dir}/${f}: skipped, the frontmatter could not be read`, e);
+        return [];
+      }
+    });
+}
+
+/** A broken file is left out with a warning, so one bad post never fails the whole build. */
+function safe<T>(file: string, make: () => T): T[] {
+  try {
+    return [make()];
+  } catch (e) {
+    console.error(`content/${file}: skipped,`, e instanceof Error ? e.message : e);
+    return [];
+  }
 }
 
 /** YAML turns `2026-12-29 14:30` into a UTC Date; we keep it as the time that was written. */
 function toISO(value: unknown, file: string): string {
-  const d = value instanceof Date ? value : new Date(String(value));
+  const m = typeof value === "string" ? value.trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?$/) : null;
+  const d =
+    value instanceof Date
+      ? value
+      : m
+        ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] ?? 0), +(m[5] ?? 0)))
+        : new Date(String(value));
   if (Number.isNaN(d.getTime())) throw new Error(`content/${file}: "date" is missing or invalid`);
   return d.toISOString();
 }
@@ -73,7 +96,7 @@ const list = (v: unknown) => (Array.isArray(v) ? v.map(String) : v ? [String(v)]
 function loadArticles(): Article[] {
   return read("articles")
     .filter((f) => !f.data.draft)
-    .map(({ id, data, content }) => {
+    .flatMap(({ id, data, content }) => safe(`articles/${id}.md`, () => {
       if (!data.title) throw new Error(`content/articles/${id}.md: "title" is required`);
       const words = content.trim().split(/\s+/).length;
       return {
@@ -88,13 +111,13 @@ function loadArticles(): Article[] {
         html: md.parse(content) as string,
         readingMinutes: Math.max(1, Math.round(words / 220)),
       };
-    });
+    }));
 }
 
 function loadNotes(): Note[] {
   return read("notes")
     .filter((f) => !f.data.draft)
-    .map(({ id, data, content }) => ({
+    .flatMap(({ id, data, content }) => safe(`notes/${id}.md`, () => ({
       kind: "note" as const,
       id,
       date: toISO(data.date, `notes/${id}.md`),
@@ -102,7 +125,7 @@ function loadNotes(): Note[] {
       lang: String(data.lang ?? "en"),
       place: data.place ? String(data.place) : undefined,
       html: md.parse(content) as string,
-    }));
+    })));
 }
 
 const byDate = (a: { date: string }, b: { date: string }) => b.date.localeCompare(a.date);
@@ -121,4 +144,21 @@ export const formatDate = (iso: string) => fmt(iso, { day: "numeric", month: "sh
 export const formatNoteTime = (iso: string) =>
   iso.slice(11, 16) === "00:00" ? "" : fmt(iso, { hour: "2-digit", minute: "2-digit", hour12: false });
 
-export const stripHtml = (html: string) => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const ENTITIES: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&nbsp;": " " };
+
+/** Plain text from rendered Markdown, with entities decoded (RSS escapes it again itself). */
+export const stripHtml = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, "")
+    .replace(/&(?:amp|lt|gt|quot|#39|nbsp);/g, (e) => ENTITIES[e])
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** For the /admin list: what the deployed site has for each file, drafts included. */
+export function getAdminIndex() {
+  const notes: Record<string, string> = {};
+  for (const n of loadNotes()) notes[n.id] = stripHtml(n.html);
+  const articles: Record<string, { title: string; draft: boolean }> = {};
+  for (const f of read("articles")) articles[f.id] = { title: String(f.data.title ?? f.id), draft: Boolean(f.data.draft) };
+  return { notes, articles };
+}
